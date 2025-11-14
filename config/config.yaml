@@ -1,0 +1,108 @@
+# ===============================================
+# SimSwap Face Swap Demo - Configuration File
+# ===============================================
+
+# Model Configuration
+model:
+  # Đường dẫn đến pretrained weights
+  checkpoint_path: "weights/simswap_official.pth"
+
+  # Generator architecture
+  generator:
+    input_channels: 3
+    output_channels: 3
+    base_filters: 64
+    num_residual_blocks: 9
+    image_size: 256
+
+  # Device: "cpu" hoặc "cuda"
+  device: "cpu"
+
+  # Có sử dụng mixed precision không (chỉ với GPU)
+  use_amp: false
+
+# Face Detection Configuration
+face_detection:
+  # Model name: "buffalo_l", "buffalo_s", "antelopev2"
+  model_name: "buffalo_l"
+
+  # Detection size (width, height)
+  det_size: [640, 640]
+
+  # Confidence threshold (0.0 - 1.0)
+  det_threshold: 0.5
+
+  # Device: -1 cho CPU, 0 cho GPU đầu tiên
+  ctx_id: -1
+
+# Image Processing
+image:
+  # Kích thước ảnh đầu vào cho model
+  input_size: [256, 256]
+
+  # Normalization mean và std
+  normalize:
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+
+  # Output quality (1-100 cho JPEG)
+  output_quality: 95
+
+  # Resize method: "bilinear", "bicubic", "lanczos"
+  resize_method: "bicubic"
+
+# Paths
+paths:
+  # Thư mục chứa ảnh nguồn
+  source_dir: "data/source"
+
+  # Thư mục chứa ảnh đích
+  target_dir: "data/target"
+
+  # Thư mục lưu kết quả
+  output_dir: "output"
+
+  # Thư mục weights
+  weights_dir: "weights"
+
+# Logging
+logging:
+  # Log level: "DEBUG", "INFO", "WARNING", "ERROR"
+  level: "INFO"
+
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+  # Có lưu log ra file không
+  save_to_file: false
+
+  # File log (nếu save_to_file = true)
+  log_file: "logs/simswap.log"
+
+# Performance
+performance:
+  # Số threads cho CPU
+  num_threads: 4
+
+  # Batch size (để xử lý nhiều ảnh cùng lúc)
+  batch_size: 1
+
+  # Có sử dụng cache không
+  use_cache: true
+
+# Advanced Options
+advanced:
+  # Có áp dụng face alignment không
+  use_face_alignment: true
+
+  # Có blend face với background không
+  use_blending: false
+
+  # Blending alpha (0.0 - 1.0)
+  blend_alpha: 0.8
+
+  # Có làm mịn ảnh kết quả không
+  use_smoothing: false
+
+  # Smoothing kernel size
+  smooth_kernel_size: 5

@@ -1,0 +1,128 @@
+# ===============================================
+# SimSwap Face Swap Demo - .gitignore
+# ===============================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyTorch
+*.pth
+*.pt
+*.ckpt
+!weights/.gitkeep  # Giữ lại thư mục weights
+
+# Weights và Models (file lớn)
+weights/*.pth
+weights/*.pt
+weights/*.tar
+weights/*.ckpt
+weights/*.zip
+
+# InsightFace models
+.insightface/
+
+# Data files (ảnh lớn)
+data/source/*.jpg
+data/source/*.jpeg
+data/source/*.png
+data/target/*.jpg
+data/target/*.jpeg
+data/target/*.png
+
+# Output files
+output/*.jpg
+output/*.jpeg
+output/*.png
+output/*.mp4
+output/*.avi
+
+# Keep .gitkeep files
+!**/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Test files
+test_*.jpg
+test_*.png
+debug/
+
+# Cache
+.cache/
+*.cache
+
+# pytest
+.pytest_cache/
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Environment variables
+.env
+.env.local
+
+# Backup files
+*.bak
+*.backup
